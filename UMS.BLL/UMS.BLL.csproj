@@ -14,8 +14,4 @@
     <ProjectReference Include="..\UMS.DAL\UMS.DAL.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="services\" />
-  </ItemGroup>
-
 </Project>
