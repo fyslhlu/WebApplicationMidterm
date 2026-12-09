@@ -1,4 +1,6 @@
-﻿namespace UMS.BLL.DTO.Registration
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace UMS.BLL.DTO.Registration
 {
     public class CreateRegistrationDto
     {
