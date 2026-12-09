@@ -11,10 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="data\" />
-    <Folder Include="models\" />
     <Folder Include="migrations\" />
-    <Folder Include="repos\" />
   </ItemGroup>
 
 </Project>
