@@ -1,63 +1,33 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using UMS.BLL.services.Interface;
-using UMS.BLL.services;
-using UMS.DAL.models;
-using UMS.DAL.models;
-
-namespace API.Controllers
+namespace Library.WebApplicationMidterm.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class StudentsController : ControllerBase
+    public class RegistrationsController : ControllerBase
     {
-        private readonly IRegistrationService _service;
-
-        public StudentsController(IRegistrationService service)
+        private readonly IRegistrationService _registrationService;
+        public RegistrationsController(IRegistrationService registrationService)
         {
-            _service = service;
+            _registrationService = registrationService;
         }
-
-        // GET api/students
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            return Ok(await _service.GetAllAsync());
-        }
-
-        // GET api/students/5
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(int id)
-        {
-            var student = await _service.GetByIdAsync(id);
-            if (student == null) return NotFound();
-            return Ok(student);
-        }
-
-        // POST api/students
         [HttpPost]
-        public async Task<IActionResult> Add(Student student)
+        public async Task<IActionResult> CreateRegistration([FromBody] Registration registration)
         {
-            var ok = await _service.AddAsync(student);
-            if (!ok) return BadRequest("First name is required and email must contain @");
-            return Ok(student);
+            var createdRegistration = await _registrationService.CreateRegistrationAsync(registration);
+            return CreatedAtAction(nameof(GetRegistrationById), new { id = createdRegistration.Id }, createdRegistration);
         }
-
-        // PUT api/students/5
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, Student student)
+        [HttpGet]
+        public async Task<IActionResult> GetAllRegistrations()
         {
-            var ok = await _service.UpdateAsync(id, student);
-            if (!ok) return NotFound();
-            return NoContent();
+            var registrations = await _registrationService.GetAllRegistrationsAsync();
+            return Ok(registrations);
         }
-
-        // DELETE api/students/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetRegistrationById(int id)
         {
-            var ok = await _service.DeleteAsync(id);
-            if (!ok) return NotFound();
-            return NoContent();
-        }
-    }
-}
+            var registration = await _registrationService.GetRegistrationByIdAsync(id);
+            if (registration == null)
+            {
+                return NotFound();
+            }
+            return Ok(registration);
