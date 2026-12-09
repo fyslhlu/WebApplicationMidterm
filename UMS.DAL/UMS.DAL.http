@@ -1,0 +1,6 @@
+@UMS.DAL_HostAddress = http://localhost:5197
+
+GET {{UMS.DAL_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

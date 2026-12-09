@@ -1,0 +1,6 @@
+@UMS.BLL_HostAddress = http://localhost:5030
+
+GET {{UMS.BLL_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
