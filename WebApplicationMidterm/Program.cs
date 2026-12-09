@@ -2,8 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using UMS.BLL.Services;
 using UMS.DAL.data;
-using UMS.DAL.Data;
-using UMS.DAL.Repos;
+using UMS.DAL.repos;
 
 var builder = WebApplication.CreateBuilder(args);
 
