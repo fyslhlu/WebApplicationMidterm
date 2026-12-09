@@ -10,4 +10,11 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="data\" />
+    <Folder Include="models\" />
+    <Folder Include="migrations\" />
+    <Folder Include="repos\" />
+  </ItemGroup>
+
 </Project>
