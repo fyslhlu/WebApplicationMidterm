@@ -1,59 +1,28 @@
-﻿using UMS.DAL.models;
-using UMS.DAL.repos;
+﻿namespace Library.BLL.Services;
 
-namespace UMS.BLL.Services
+public class RegistrationService : IRegistrationService
 {
-    public class StudentService : IRegistrationService
+    private readonly IRegistrationRepository _registrationRepository;
+    public RegistrationService(IRegistrationRepository registrationRepository)
     {
-        private readonly IRegistrationService _repo;
-
-        public StudentService(IRegistrationService repo)
-        {
-            _repo = repo;
-        }
-
-        public async Task<List<Student>> GetAllAsync()
-        {
-            return await _repo.GetAllAsync();
-        }
-
-        public async Task<Student?> GetByIdAsync(int id)
-        {
-            return await _repo.GetByIdAsync(id);
-        }
-
-        public async Task<bool> AddAsync(Student student)
-        {
-            // Business rules
-            if (string.IsNullOrWhiteSpace(student.FirstName)) return false;
-            if (!student.Email.Contains("@")) return false;
-
-            await _repo.AddAsync(Registration);
-            return true;
-        }
-
-        public async Task<bool> UpdateAsync(int id, Student student)
-        {
-            var existing = await _repo.GetByIdAsync(id);
-            if (existing == null) return false;
-
-            existing.FirstName = student.FirstName;
-            existing.LastName = student.LastName;
-            existing.Email = student.Email;
-            existing.Phone = student.Phone;
-            existing.DateOfBirth = student.DateOfBirth;
-
-            await _repo.UpdateAsync(existing);
-            return true;
-        }
-
-        public async Task<bool> DeleteAsync(int id)
-        {
-            var existing = await _repo.GetByIdAsync(id);
-            if (existing == null) return false;
-
-            await _repo.DeleteAsync(id);
-            return true;
-        }
+        _registrationRepository = registrationRepository;
     }
-}
+    public async Task<Registration> CreateRegistrationAsync(Registration registration)
+    {
+        return await _registrationRepository.CreateRegistrationAsync(registration);
+    }
+    public async Task<IEnumerable<Registration>> GetAllRegistrationsAsync()
+    {
+        return await _registrationRepository.GetAllRegistrationsAsync();
+    }
+    public async Task<Registration> GetRegistrationByIdAsync(int id)
+    {
+        return await _registrationRepository.GetRegistrationByIdAsync(id);
+    }
+    public async Task<Registration> UpdateRegistrationAsync(Registration registration)
+    {
+        return await _registrationRepository.UpdateRegistrationAsync(registration);
+    }
+    public async Task<bool> DeleteRegistrationAsync(int id)
+    {
+        return await _registrationRepository.DeleteRegistrationAsync(id);
